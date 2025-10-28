@@ -3,13 +3,13 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-const connectingdatabase = async () => {
+const connectDB = async () => {
   try {
-    await mongoose.connect(process.env.mongo_url);
-    console.log(" Database connected successfully ");
+    await mongoose.connect(process.env.MONGO_URL);
+    console.log("MongoDb connected successfully");
   } catch (error) {
-    console.log(" error connecting Database ", error);
+    console.log(error);
   }
 };
 
-export default connectingdatabase;
+export default connectDB;

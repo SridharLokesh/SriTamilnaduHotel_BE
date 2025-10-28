@@ -1,25 +1,31 @@
-import express from 'express';
-import cors from 'cors';
-import dotenv from 'dotenv';
-import connectingdatabase from './Database/dbConfig.js';
-import HotelRouter from './Router/HotelRouter.js';
+import express from "express";
+import cors from "cors";
+import dotenv from "dotenv";
+import connectDb from "./Database/dbConfig.js";
+import authRoute from "./Routers/authRouter.js"
+import serviceRoute from "./Routers/serviceRouter.js"
+import bookrouter from "./Routers/bookingRouter.js"
 
 dotenv.config();
-const app= express();
 
+const app = express();
 
 app.use(cors());
 app.use(express.json());
-connectingdatabase();
 
-const port = process.env.PORT || 5000;
+connectDb();
 
-app.get('/', (req, res) => {
-    res.send('Sri Tamilnadu Hotel Backend is running');
-});
+app.get("/",(req,res)=>{
+  res.status(200).send("Welcome to our api")
+})
 
-app.use('/api/sritamilnaduhotel',HotelRouter);
+app.use("/api/auth", authRoute)
+app.use("/api/service",serviceRoute)
+app.use("/api/booking", bookrouter)
 
-app.listen(port, () => {
-    console.log(` Hotel tamilnadu Server is running on port`);
-});
+const port = process.env.PORT || 4000;
+
+app.listen(port,()=>{
+    console.log("server started");
+    
+})
